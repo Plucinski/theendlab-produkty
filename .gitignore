@@ -1,0 +1,21 @@
+# Oryginały Właściciela: zostają tylko na dysku (457 MB, pliki CorelDRAW)
+stare projekty/
+
+# Python
+narzedzia/.venv/
+**/__pycache__/
+*.pyc
+
+# Claude Code: ustawienia lokalne
+.claude/settings.local.json
+
+# Kopie zapasowe CorelDRAW
+Kopia_zapasowa_*
+
+# Surowe zdjęcia z telefonu (gotowe 2000×2000 zostają w gicie)
+produkty/*/zdjecia/surowe/
+
+# Śmieci systemowe
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "C:\\Users\\wpluc\\Documents\\projekty\\theendlab"
+    ],
+    "deny": [
+      "Edit(//c/Users/wpluc/Documents/projekty/theendlab/**)",
+      "Edit(/stare projekty/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
+    ]
+  }
+}
