@@ -64,7 +64,6 @@ Typ z `cennik.json`: brak dokładnego typu („miarka_zestaw” to 3–4 miarki)
 ## Czeka na Ciebie
 
 1. Wydrukuj `produkcja/miarka-proba-luzu.3mf` (4 paski po 3 moduły, każdy z innym luzem) i napisz, który zawias chodzi lekko, a się nie rozjeżdża. Propozycja: zacznij od 0,3 mm. Kolory dowolne, pliki mają dwa obiekty (A i B): przypisz im dwa filamenty.
-2. Rozmiar stołu X2D i P2S: miarka ma 266 mm (254 + po 6 mm na końcach), więc na stole 256 × 256 mm musi leżeć po przekątnej (`--obrot 45`) albo ją dzielimy na dwie połówki po 5 cali. Podaj wymiary stołu. Propozycja: po przekątnej, jeśli się mieści.
 
 ## Decyzje
 
@@ -72,6 +71,8 @@ Typ z `cennik.json`: brak dokładnego typu („miarka_zestaw” to 3–4 miarki)
 - 2026-12-17: połączenia oznaczone: moduły na przemian w dwóch kolorach + mały ząbek na osi.
 - 2026-12-17: szerokość 12 mm, grubość 4 mm.
 - 2026-12-17: bez blokady kąta, lekki opór zawiasu.
+- 2026-12-17: stół obu drukarek 256 × 256 mm. Miarka (266 mm) leży po przekątnej: `miarki.py --obrot 45` (zajmie ok. 197 × 197 mm).
+- 2026-12-17: wydruk próbny luzu Właściciel zrobi później.
 
 ## Historia
 

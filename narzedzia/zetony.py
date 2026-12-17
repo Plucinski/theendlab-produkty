@@ -1,8 +1,8 @@
 """Generator żetonów ø25 mm z napisem (druk 3D, dwa kolory) i pudełka z wsuwaną pokrywą, do 3MF.
 
-Żeton: tarcza w kolorze A z wpuszczonym napisem w kolorze B (napis równo z powierzchnią,
-więc żetony ładnie się układają w stosy). Napis to zwykły tekst (czcionka DejaVu Sans Bold),
-bez żadnych symboli. Kolory to identyfikatory z listy konfiguratora sklepu
+Żeton: tarcza (kolor A, domyślnie 2 mm) z wystającymi o 0,5 mm (kolor B): napisem po łuku
+u góry i obrzeżem. Środek zostaje wolny na godło (jeszcze niezdecydowane). Napis to zwykły tekst
+(DejaVu Sans Bold), bez symboli frakcji. Kolory to identyfikatory z listy konfiguratora sklepu
 (pricing.v1.json → filamentColors); inne skrypt odrzuca.
 
 Pudełko: n kolumn okrągłych gniazd po `w-kolumnie` żetonów, wsuwana pokrywa w rowkach.
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -40,36 +41,58 @@ def kolory_konfiguratora():
     return {k["id"] for k in dane["filamentColors"] if k.get("enabled")}
 
 
-def napis_ksztalt(tekst, max_szer, max_wys):
-    """Kształt 2D napisu, wyśrodkowany w (0,0), dopasowany do pola max_szer × max_wys."""
-    tp = TextPath((0, 0), tekst, size=10, prop=FontProperties(family="DejaVu Sans", weight="bold"))
+def _glif(znak, wys_kapitalik):
+    """Kształt jednego znaku, baseline na y=0, wyśrodkowany w x; kapitaliki o zadanej wysokości."""
+    prop = FontProperties(family="DejaVu Sans", weight="bold")
+    ref = TextPath((0, 0), "H", size=10, prop=prop).get_extents().height
+    skala = wys_kapitalik / ref
+    tp = TextPath((0, 0), znak, size=10, prop=prop)
     wynik = None
     for pts in sorted(tp.to_polygons(closed_only=True), key=lambda p: -abs(Polygon(p).area)):
         p = Polygon(pts).buffer(0)
         wynik = p if wynik is None else wynik.symmetric_difference(p)
-    x0, y0, x1, y1 = wynik.bounds
-    s = min(max_szer / (x1 - x0), max_wys / (y1 - y0))
-    wynik = affinity.scale(wynik, s, s, origin=(0, 0))
-    x0, y0, x1, y1 = wynik.bounds
-    return affinity.translate(wynik, -(x0 + x1) / 2, -(y0 + y1) / 2), (y1 - y0)
+    wynik = affinity.scale(wynik, skala, skala, origin=(0, 0))
+    x0, _, x1, _ = wynik.bounds
+    return affinity.translate(wynik, -(x0 + x1) / 2, 0), x1 - x0
 
 
-def zetony(zestaw, D, H, glebokosc, odstep=3.0, w_rzedzie=4):
-    baza, napisy = [], []
+def napis_po_luku(tekst, r_bazowy, wys, odstep_rel=0.28, srodek_kat=90.0):
+    """Napis wzdłuż górnego łuku koła (litery stoją na okręgu r_bazowy, głowami na zewnątrz)."""
+    glify = [_glif(c, wys) for c in tekst]
+    odstep = odstep_rel * wys
+    dlugosc = sum(w for _, w in glify) + odstep * (len(glify) - 1)
+    kat_calk = dlugosc / r_bazowy * 180 / math.pi
+    s = -dlugosc / 2
+    czesci = []
+    for g, w in glify:
+        s_c = s + w / 2
+        theta = srodek_kat - (s_c / r_bazowy) * 180 / math.pi
+        g = affinity.rotate(g, theta - 90, origin=(0, 0))
+        g = affinity.translate(g, r_bazowy * math.cos(math.radians(theta)), r_bazowy * math.sin(math.radians(theta)))
+        czesci.append(g)
+        s += w + odstep
+    return unary_union(czesci), kat_calk
+
+
+def zetony(zestaw, D, H, relief, odstep=3.0, w_rzedzie=4, szer_obrzeza=0.8, wys_liter=3.2, r_bazowy=8.0):
+    """H = grubość tarczy (np. 2 mm); napis i obrzeże wystają o `relief` (np. 0,5 mm) w kolorze B."""
+    baza, wystajace = [], []
     i = 0
     for tekst, ile in zestaw:
-        ksztalt, wys = napis_ksztalt(tekst, 0.82 * D, 0.28 * D)
-        print(f"napis {tekst}: wysokość liter {wys:.2f} mm (grubość kreski ok. {wys * 0.19:.2f} mm)")
+        napis, kat = napis_po_luku(tekst, r_bazowy, wys_liter)
+        print(f"napis {tekst}: litery {wys_liter:.1f} mm, łuk {kat:.0f}° (max ok. 240°)")
+        if kat > 240:
+            sys.exit(f"Napis {tekst} nie mieści się na łuku ({kat:.0f}°). Zmniejsz wysokość liter albo skróć napis.")
         for _ in range(ile):
             cx = (i % w_rzedzie) * (D + odstep) + D / 2
             cy = (i // w_rzedzie) * (D + odstep) + D / 2
-            n = affinity.translate(ksztalt, cx, cy)
-            tarcza = Point(cx, cy).buffer(D / 2, quad_segs=32)
-            baza += wyciagnij(tarcza, 0, H - glebokosc)                       # pełna warstwa pod napisem
-            baza += wyciagnij(tarcza.difference(n), H - glebokosc, H)        # tarcza z wpuszczonym napisem
-            napisy += wyciagnij(n, H - glebokosc, H)
+            obrzeze = Point(0, 0).buffer(D / 2, quad_segs=32).difference(Point(0, 0).buffer(D / 2 - szer_obrzeza, quad_segs=32))
+            relief_2d = unary_union([napis, obrzeze])
+            relief_2d = affinity.translate(relief_2d, cx, cy)
+            baza += wyciagnij(Point(cx, cy).buffer(D / 2, quad_segs=32), 0, H)
+            wystajace += wyciagnij(relief_2d, H, H + relief)
             i += 1
-    return baza, napisy, i
+    return baza, wystajace, i
 
 
 def pudelko(D, H, n_kol, w_kol, luz, scianka=2.4, podloga=1.5, odstep_gniazd=1.6, grub_pokrywy=2.0,
@@ -103,10 +126,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--zestaw", default="AFFLICTED:12,ENFEEBLED:4", help="NAPIS:liczba,NAPIS:liczba")
     ap.add_argument("--srednica", type=float, default=25.0)
-    ap.add_argument("--grubosc", type=float, default=3.0)
-    ap.add_argument("--glebokosc-napisu", type=float, default=0.8)
-    ap.add_argument("--kolor-a", default="czarny", help="kolor tarczy (id z konfiguratora)")
-    ap.add_argument("--kolor-b", default="zielony", help="kolor napisu i pokrywy (id z konfiguratora)")
+    ap.add_argument("--grubosc", type=float, default=2.0, help="grubość tarczy, mm")
+    ap.add_argument("--relief", type=float, default=0.5, help="o ile wystają napis i obrzeże, mm")
+    ap.add_argument("--kolor-a", default="zielony", help="kolor tarczy (id z konfiguratora)")
+    ap.add_argument("--kolor-b", default="zolty", help="kolor napisu i pokrywy (id z konfiguratora)")
     ap.add_argument("--pudelko", action="store_true", help="zamiast żetonów: pudełko z pokrywą")
     ap.add_argument("--kolumny", type=int, default=4)
     ap.add_argument("--w-kolumnie", type=int, default=4)
@@ -126,13 +149,13 @@ def main():
         luz = a.luz if a.luz is not None else json.loads(KALIBRACJA.read_text(encoding="utf-8"))["druk3d"].get("luz_pasowania_mm")
         if luz is None:
             sys.exit("Brak luzu pasowania: kalibracja.json ma null. Podaj --luz (wartość robocza) albo zmierz na wydruku.")
-        korpus, pokrywa, (L, W, Z) = pudelko(a.srednica, a.grubosc, a.kolumny, a.w_kolumnie, luz)
+        korpus, pokrywa, (L, W, Z) = pudelko(a.srednica, a.grubosc + a.relief, a.kolumny, a.w_kolumnie, luz)
         obiekty = {f"pudelko_korpus_{a.kolor_a}": korpus, f"pudelko_pokrywa_{a.kolor_b}": pokrywa}
         print(f"pudełko {L:.1f} x {W:.1f} x {Z:.1f} mm, luz {luz:.2f} mm, gniazda {a.kolumny} x {a.w_kolumnie} żetonów")
     else:
         zestaw = [(t.split(":")[0], int(t.split(":")[1])) for t in a.zestaw.split(",")]
-        baza, napisy, n = zetony(zestaw, a.srednica, a.grubosc, a.glebokosc_napisu)
-        obiekty = {f"zetony_tarcza_{a.kolor_a}": baza, f"zetony_napis_{a.kolor_b}": napisy}
+        baza, napisy, n = zetony(zestaw, a.srednica, a.grubosc, a.relief)
+        obiekty = {f"zetony_tarcza_{a.kolor_a}": baza, f"zetony_napis_obrzeze_{a.kolor_b}": napisy}
         print(f"żetonów: {n}")
 
     mn, mx = granice(obiekty)

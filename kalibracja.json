@@ -1,16 +1,36 @@
 {
   "uwaga": "Jedno źródło prawdy o maszynach i materiałach. Wartość null = jeszcze nie zmierzone: nie zgadywać, zapytać Właściciela. Każdą zmianę dopisz do 'historia'.",
-  "arkusz_produkcyjny_mm": { "szerokosc": 290, "wysokosc": 410, "margines": 5 },
+  "arkusz_produkcyjny_mm": {
+    "szerokosc": 290,
+    "wysokosc": 410,
+    "margines": 5
+  },
   "laser": {
     "opis": "Laser CO2 50 W (chiński), LightBurn",
-    "pole_robocze_mm": { "x": 500, "y": 300 },
+    "pole_robocze_mm": {
+      "x": 500,
+      "y": 300
+    },
     "kerf_hdf_3mm_mm": null,
-    "kolory_warstw_lightburn": { "ciecie": null, "grawer": null, "zaznaczenie": null },
+    "kolory_warstw_lightburn": {
+      "ciecie": null,
+      "grawer": null,
+      "zaznaczenie": null
+    },
     "ustawienia_znane": {
       "zrodlo": "stare projekty/ploter co2/projekty moje rozne/podstawki lotr/parametry.txt (materiał nie podany, sprawdzić)",
-      "seki": { "predkosc": 25, "moc_proc": 7 },
-      "deski": { "predkosc": 20, "moc_proc": 30 },
-      "ciecie": { "predkosc": 8, "moc_proc": 60 }
+      "seki": {
+        "predkosc": 25,
+        "moc_proc": 7
+      },
+      "deski": {
+        "predkosc": 20,
+        "moc_proc": 30
+      },
+      "ciecie": {
+        "predkosc": 8,
+        "moc_proc": 60
+      }
     },
     "predkosc_ciecia_do_wyceny_mm_s": null
   },
@@ -18,7 +38,11 @@
     "grubosc_nominalna_mm": 3.0,
     "grubosc_zmierzona_mm": null,
     "data_pomiaru": null,
-    "kolory": ["surowy", "biały", "czarny"]
+    "kolory": [
+      "surowy",
+      "biały",
+      "czarny"
+    ]
   },
   "wpusty": {
     "luz_na_wcisk_mm": null,
@@ -27,27 +51,54 @@
   "uv": {
     "drukarka": "xTool O1 Omni Dual UV",
     "program": "xTool Studio",
-    "stol_mm": { "x": 330, "y": 420 },
+    "stol_mm": {
+      "x": 330,
+      "y": 420
+    },
     "rozdzielczosc_maks_dpi": "720 x 1440",
     "rozdzielczosc_plikow_dpi": null,
     "spad_mm": 1.5,
     "kolejnosc_druk_ciecie": null,
-    "ustawienia_hdf": { "surowy": null, "bialy": null, "czarny": null },
+    "ustawienia_hdf": {
+      "surowy": null,
+      "bialy": null,
+      "czarny": null
+    },
     "faktura_maks_wysokosc_mm": null
   },
   "druk3d": {
-    "drukarki": ["Bambu Lab X2D", "Bambu Lab X2D", "Bambu Lab P2S"],
+    "drukarki": [
+      "Bambu Lab X2D",
+      "Bambu Lab X2D",
+      "Bambu Lab P2S"
+    ],
     "program": "Bambu Studio",
     "luz_pasowania_mm": null,
     "luz_zawiasu_print_in_place_mm": null,
-    "kolory_dostepne": "tylko z listy konfiguratora sklepu (pricing.v1.json → filamentColors), inne po decyzji Właściciela"
+    "kolory_dostepne": "tylko z listy konfiguratora sklepu (pricing.v1.json → filamentColors), inne po decyzji Właściciela",
+    "stol_mm": {
+      "x": 256,
+      "y": 256,
+      "zrodlo": "Właściciel 2026-12-17, obie maszyny (X2D i P2S)"
+    }
   },
   "zdjecia": {
     "rozmiar_px": 2000,
-    "tlo_marketplace_rgb": [255, 255, 255],
+    "tlo_marketplace_rgb": [
+      255,
+      255,
+      255
+    ],
     "telefon": "Google Pixel 10"
   },
   "historia": [
-    { "data": "2026-12-17", "zmiana": "pierwsza wersja; dane maszyn z rozmowy z Właścicielem i specyfikacji xTool" }
+    {
+      "data": "2026-12-17",
+      "zmiana": "pierwsza wersja; dane maszyn z rozmowy z Właścicielem i specyfikacji xTool"
+    },
+    {
+      "data": "2026-12-17",
+      "zmiana": "dodano druk3d.stol_mm 256 x 256 (podał Właściciel)"
+    }
   ]
 }

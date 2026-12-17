@@ -63,10 +63,11 @@ Typ z `cennik.json`: `teren_maly` (HDF). Cennik nie ma jeszcze stawki za druk UV
 
 ## Czeka na Ciebie
 
-1. Szkic lub zdjęcia, jak ma wyglądać: wrzuć do `skrzynka/` z dopiskiem P-004 (zapowiedziałeś, że później). Do tego czasu nie zaczynam konstrukcji.
+1. Szkic (`skrzynka/p-004.jpeg`) zawiera flagę i tablicę z czaszką w stylu frakcji z gry. Tych elementów nie robimy (Q-14). Zostają: blachy faliste, dwuteowniki i belki, beczki, worki z piaskiem, koło, rury, siatka, drut, skrzynia. Które 4–5 motywów na pierwszy prototyp? Propozycja: blacha falista, dwuteownik, beczka, worki z piaskiem.
 
 ## Decyzje
 
+- 2026-12-17: szkic dodany (`skrzynka/p-004.jpeg`): 2 moduły po 10 cm (razem 20 cm), wysokość ok. 4 cm, głębokość ok. 3 cm, podstawka HDF, figurka ok. 3 cm dla skali.
 - 2026-12-17: 2 segmenty po ok. 100 mm.
 - 2026-12-17: wysokość osłony ok. 40 mm.
 - 2026-12-17: **nadruk dwustronny** (zmiana względem propozycji). Skutek: druk UV na obu stronach każdej części, czyli dwa przejścia na arkusz (obrót HDF, dokładne bazowanie). Zapisać w `kalibracja.json` kolejność druk/cięcie po teście.
