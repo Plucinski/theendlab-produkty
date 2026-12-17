@@ -71,7 +71,7 @@ Typ z `cennik.json`: `token_zestaw_10` albo `token_zestaw_5` (druk 3D), zależni
 ## Decyzje
 
 - 2026-12-17: **Wyjątek od zasady 5 i 6:** wariant żetonu z godłem frakcji z gry (własny plik Właściciela, wstawiany ręcznie w Bambu Studio w puste wgłębienie ø14 mm × 0,6 mm; Claude nie rysuje ani nie przerabia godła), 2026-12-17, na odpowiedzialność Właściciela. Ryzyko wskazane raz: godło frakcji łamie zasadę Q-14 sklepu, więc ten wariant może nie przejść importu i kontroli sklepu ani marketplace'ów. Warianty „mucha” (`--godlo mucha`) i „bez godła” zostają jako bezpieczne.
-- 2026-12-17: wymiary wgłębienia: głębokość 0,6 mm (Właściciel), średnica 14 mm (propozycja robocza: napis zaczyna się na r = 8 mm, zostaje 1 mm ścianki). Zmiana: `zetony.py --godlo wglebienie --wgl-srednica <mm>`.
+- 2026-12-17: wymiary wgłębienia: głębokość 0,6 mm (Właściciel), średnica 14 mm (potwierdzona przez Właściciela 2026-12-17; napis zaczyna się na r = 8 mm, zostaje 1 mm ścianki). Zmiana: `zetony.py --godlo wglebienie --wgl-srednica <mm>`.
 - 2026-12-17: **nowy wygląd żetonu** (wzorowany na układzie starych żetonów 25 mm Właściciela): tarcza 2 mm w zielonym militarnym, a wystające o 0,5 mm napis po łuku u góry, obrzeże i godło na środku w „złotym”. Skrypt: napis po łuku i obrzeże gotowe, godło czeka na decyzję (pkt 1).
 - 2026-12-17: napisy nadal AFFLICTED i ENFEEBLED, kolory z konfiguratora (zielony + żółty jako zastępstwo złotego).
 - 2026-12-17: zestaw to 12 żetonów „afflicted” + 4 „enfeebled” = 16 sztuk, z napisem.
