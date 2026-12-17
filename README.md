@@ -15,13 +15,13 @@ Przeczytaj CLAUDE.md i README.md. Skopiuj całą zawartość folderu konfiguracj
 
 Claude Code poprosi o zgodę na zapis w `.claude`: to normalne, bo ten folder jest chroniony. Zgódź się.
 
-5. Zamknij sesję i otwórz nową w tym samym folderze (dopiero wtedy Claude Code wczyta komendy i ustawienia). Wpisz `/status`.
+5. Zamknij sesję i otwórz nową w tym samym folderze (dopiero wtedy Claude Code wczyta komendy i ustawienia). Wpisz `/stan`.
 
 Jeśli coś na ekranie wygląda inaczej niż tu, zrób zrzut ekranu i zapytaj Claude w tej samej zakładce.
 
 ## Codzienna praca (2–3 h)
 
-1. `/status 2h`: co czeka na Ciebie i plan na dziś (2 minuty)
+1. `/stan 2h`: co czeka na Ciebie i plan na dziś (2 minuty)
 2. Odpowiadasz na pytania z kart (wystarczy „ok” przy propozycji)
 3. Praca przy maszynach z gotowych plików: cięcie, druk, składanie, zdjęcia
 4. `/prototyp-uwagi P-004 wpust za ciasny o pół milimetra` po każdym prototypie

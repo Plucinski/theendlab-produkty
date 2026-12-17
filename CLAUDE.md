@@ -104,7 +104,7 @@ Format `KAT-PPPP-WWW` (np. `TOK-0001-003`), zasady w `docs/KATALOG.md`. Numer na
 
 ## Komendy
 
-- `/status [dostępny czas]`: co w toku, co czeka na Właściciela, propozycja planu na dziś
+- `/stan [dostępny czas]`: co w toku, co czeka na Właściciela, propozycja planu na dziś
 - `/nowy-produkt <opis lub plik w skrzynce>`: zakłada kartę
 - `/paczka [liczba]`: przesuwa kilka produktów o krok, bez czekania na Właściciela tam, gdzie się da
 - `/prototyp-uwagi <id> <uwagi>`: zapisuje wnioski z prototypu i poprawia kalibrację lub projekt

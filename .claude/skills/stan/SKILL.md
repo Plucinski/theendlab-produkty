@@ -1,5 +1,5 @@
 ---
-name: status
+name: stan
 description: Pokazuje stan warsztatu - co jest w toku, co czeka na decyzję Właściciela i co warto zrobić dziś. Użyj na początku dnia pracy albo gdy Właściciel pyta, na czym stoimy.
 argument-hint: [ile masz dziś czasu, np. 2h]
 ---
