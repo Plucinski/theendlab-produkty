@@ -3,11 +3,11 @@ id: P-003
 nazwa_robocza: zestaw znaczników stanów w zamykanym pudełku
 nazwa_sklepowa: Znaczniki stanów jednostek w zamykanym pudełku (propozycja)
 status: karta
-rodzina: znaczniki + pudełka
+rodzina: żetony drukowane 3D ø25 mm (znaczniki + pudełka)
 kategoria_sku: TOK
 sku: nadawane przy /eksport
 kompatybilne_z: [me-sbg]
-technologia: "do ustalenia (propozycja: HDF 3 mm, grawer laserowy)"
+technologia: druk 3D, 2 kolory do wyboru przez klienta
 utworzono: 2026-12-17
 ---
 
@@ -22,17 +22,17 @@ utworzono: 2026-12-17
 - Nazwa sklepowa (Q-14): „Znaczniki stanów jednostek w zamykanym pudełku”. Nazwy stanów są ogólnymi słowami z gier, nie nazwami własnymi, więc mogą zostać.
 - Kategoria w sklepie: `tokeny/tokeny-statusow-i-aktywacji` (istnieje w drzewie)
 - Tagi: `me-sbg`
-- Technologia: do ustalenia
-- Zawartość zestawu: znaczniki kilku rodzajów + pudełko z pokrywką
-- Warianty: kolor HDF (surowy, biały, czarny)
+- Technologia: druk 3D, 2 kolory z konfiguratora wybierane przez klienta
+- Zawartość zestawu: 5 rodzajów × 6 szt. (30) + pudełko z wsuwaną pokrywą
+- Warianty: dowolna para kolorów z konfiguratora
 
 ## Parametry
 
 | Parametr | Wartość | Źródło |
 | --- | --- | --- |
-| Rodzaje znaczników | leżący, połowa ruchu, stał w miejscu, nie zdał testu męstwa, „cel czasu” (do wyjaśnienia) | Właściciel |
-| Liczba sztuk każdego rodzaju | do ustalenia |  |
-| Średnica znacznika | do ustalenia (propozycja 25 mm) |  |
+| Rodzaje znaczników | leżący, połowa ruchu, stał w miejscu, nie zdał testu męstwa, „cel czaru” | Właściciel |
+| Liczba sztuk każdego rodzaju | 6 (razem 30) | Właściciel |
+| Średnica znacznika | 25 mm (propozycja, nie zakwestionowana) |  |
 | Pudełko | zamykane, wymiary z rozkładu znaczników |  |
 
 ## Źródła i inspiracje
@@ -62,15 +62,16 @@ Typ z `cennik.json`: brak typu „zestaw znaczników + pudełko”. Propozycja: 
 
 ## Czeka na Ciebie
 
-1. Co oznacza „cel czasu”? Propozycja: znacznik celu misji z licznikiem tur. Popraw, jeśli to coś innego.
-2. Ile sztuk każdego rodzaju? Propozycja: po 6 (razem 30).
-3. Technologia znaczników: HDF z grawerem, nadruk UV czy druk 3D? Propozycja: HDF 3 mm z grawerem teraz, wersja UV później.
-4. Oznaczenia: piktogram, napis PL, napis EN czy piktogram + krótki napis EN? Propozycja: piktogram + krótki napis EN.
-5. Zamknięcie pudełka: wsuwana pokrywa, klapa na zawiasie czy magnesy? Propozycja: wsuwana pokrywa (bez magnesów, najtańsza w składaniu).
+1. Pudełko też drukowane 3D (skoro znaczniki są)? Propozycja: tak, wsuwana pokrywa, w tych samych dwóch kolorach.
+2. Cena: brak typu w cenniku dla zestawu druk 3D + pudełko. Propozycja: liczymy po pierwszym wydruku z czasu z Bambu Studio.
 
 ## Decyzje
 
-- 
+- 2026-12-17: piąty rodzaj to „cel czaru” (nie „cel czasu”: poprzednia interpretacja odpada).
+- 2026-12-17: po 6 sztuk każdego z 5 rodzajów, razem 30.
+- 2026-12-17: **technologia zmieniona na druk 3D** w 2 kolorach wybieranych przez klienta (z listy konfiguratora). Odpada HDF/grawer. Rodzina przechodzi na „żetony ø25 mm (druk 3D)” i może użyć tego samego generatora co P-001.
+- 2026-12-17: oznaczenia: piktogram + krótki napis EN.
+- 2026-12-17: zamknięcie: wsuwana pokrywa.
 
 ## Historia
 

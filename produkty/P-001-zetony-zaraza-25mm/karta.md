@@ -23,7 +23,7 @@ utworzono: 2026-12-17
 - Kategoria w sklepie: najgłębsza pasująca w gałęzi `tokeny/` (do ustalenia po decyzji, do czego służą żetony).
 - Tagi: `wh40k`
 - Technologia: druk 3D, kolory tylko z listy konfiguratora (zielony militarny, różowy, czarny, żółty, niebieski, czerwony)
-- Zawartość zestawu: do ustalenia
+- Zawartość zestawu: 12 × „afflicted” + 4 × „enfeebled” (napisy EN) + opcjonalnie pudełko 4 × 4
 - Warianty: kolorystyka i liczba sztuk (np. 5 / 10)
 
 ## Parametry
@@ -49,7 +49,8 @@ utworzono: 2026-12-17
 
 | Plik | Stan |
 | --- | --- |
-| produkcja/model.3mf | brak, generator żetonów w fazie 2 |
+| produkcja/model-zetony.3mf | 16 żetonów (12 + 4), do sprawdzenia w Bambu Studio; dwa obiekty: tarcza czarna, napis zielony |
+| pudełko 4 × 4 | czeka na luz pasowania (`zetony.py --pudelko`) |
 | wizualizacja/ | brak |
 | zdjecia/ | brak |
 | opis.md | brak |
@@ -60,15 +61,19 @@ Typ z `cennik.json`: `token_zestaw_10` albo `token_zestaw_5` (druk 3D), zależni
 
 ## Czeka na Ciebie
 
-1. Do czego te żetony służą w grze: znaczniki ran, efektów, celów? Propozycja: uniwersalne znaczniki efektów (np. „osłabiony”, „zatruty”), bez napisów, sam motyw.
-2. Ile sztuk w zestawie? Propozycja: 10.
-3. Motyw wypukły w jednym kolorze czy dwukolorowy druk (np. zielony + czarny)? Propozycja: dwukolorowy na X2D.
-4. Czy dołączamy pojemnik ze starego projektu? Propozycja: tak, jako osobny wariant „z pojemnikiem”.
-5. Czy dopuszczasz nowy kolor filamentu spoza konfiguratora? Propozycja: nie, zostajemy przy zielonym militarnym.
+0. Otwórz `produkcja/model-zetony.3mf` w Bambu Studio i oceń czytelność napisów: litery mają tylko ok. 2,4–2,6 mm wysokości, kreska ok. 0,5 mm (limit szerokości żetonu ø25). Jeśli za drobne, propozycja: skrócić napisy do „AFFL.”/„ENFE.” albo pogrubić literę kosztem odstępów.
+0b. Luz pasowania pudełka: potrzebuję go z wydruku próbnego (brak w `kalibracja.json`). Propozycja: wydrukuj pudełko z `--luz 0.3` jako próbę i napisz, czy żetony wchodzą.
+1. Zapięcie pudełka: wsuwana pokrywa jak w P-003 czy zatrzask? Propozycja: wsuwana pokrywa (jedna rodzina pudełek).
+2. Napisy na żetonach po angielsku: „AFFLICTED” i „ENFEEBLED”. To zwykłe słowa, więc mogą zostać (jak stany w P-003), ale nie dodajemy żadnych symboli frakcji. Zgoda?
+3. Które żetony który kolor? Propozycja: żeton czarny, napis i obrzeże zielone militarne; odwrócony wariant do wyboru przez klienta.
 
 ## Decyzje
 
-- 
+- 2026-12-17: zestaw to 12 żetonów „afflicted” + 4 „enfeebled” = 16 sztuk, z napisem.
+- 2026-12-17: pudełko z zapięciem w tym samym stylu, 4 kolumny po 4 żetony (16 miejsc, pasuje do zestawu).
+- 2026-12-17: kolory: czarny i zielony militarny (oba z konfiguratora).
+- 2026-12-17: reszta jak w propozycjach: dwukolorowy druk na X2D, wariant „z pojemnikiem”, bez nowych kolorów filamentu.
+- Uwaga Q-14: nazwa frakcji z notatki Właściciela nie trafia do nazwy, opisu ani plików. Nazwa sklepowa: „Żetony zarazy ø25 mm, zestaw 16 szt.”
 
 ## Historia
 

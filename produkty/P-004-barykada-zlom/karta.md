@@ -23,7 +23,7 @@ utworzono: 2026-12-17
 - Kategoria w sklepie: `makiety/teren-i-bariery`
 - Tagi: `wh40k`
 - Technologia: HDF 3 mm, cięcie laserowe + druk UV (faktura blachy, rdzy, nitów)
-- Zawartość zestawu: do ustalenia (propozycja: 2 segmenty barykady)
+- Zawartość zestawu: 2 segmenty po ok. 100 mm, wys. ok. 40 mm, nadruk dwustronny
 - Warianty: do ustalenia
 
 ## Rola w planie
@@ -63,14 +63,13 @@ Typ z `cennik.json`: `teren_maly` (HDF). Cennik nie ma jeszcze stawki za druk UV
 
 ## Czeka na Ciebie
 
-1. Ile segmentów w zestawie i jaka długość? Propozycja: 2 segmenty po ok. 100 mm.
-2. Wysokość osłony? Propozycja: ok. 40 mm.
-3. Nadruk z obu stron czy tylko z przodu? Propozycja: tylko z przodu i na krawędzi górnej w pilocie (druk dwustronny podwaja pracę na UV).
-4. Masz zdjęcia lub szkic, jak ma wyglądać? Wrzuć do `skrzynka/` z dopiskiem P-004.
+1. Szkic lub zdjęcia, jak ma wyglądać: wrzuć do `skrzynka/` z dopiskiem P-004 (zapowiedziałeś, że później). Do tego czasu nie zaczynam konstrukcji.
 
 ## Decyzje
 
-- 
+- 2026-12-17: 2 segmenty po ok. 100 mm.
+- 2026-12-17: wysokość osłony ok. 40 mm.
+- 2026-12-17: **nadruk dwustronny** (zmiana względem propozycji). Skutek: druk UV na obu stronach każdej części, czyli dwa przejścia na arkusz (obrót HDF, dokładne bazowanie). Zapisać w `kalibracja.json` kolejność druk/cięcie po teście.
 
 ## Historia
 

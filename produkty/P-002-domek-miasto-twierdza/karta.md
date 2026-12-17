@@ -68,14 +68,16 @@ Typ z `cennik.json`: `teren_duzy` (HDF) albo `teren_sredni`, zależnie od wielko
 ## Czeka na Ciebie
 
 1. Wyeksportuj do SVG albo DXF istniejący „domek” (jeśli jest) i `MT plan.cdr`, wrzuć do `skrzynka/`. Propozycja: eksport w skali 1:1, w mm.
-2. Ile kondygnacji? Propozycja: parter + piętro, wysokość ścian do okapu 180 mm jak mur.
-3. Dach: płaski z blankami (jak mury) czy dwuspadowy? Propozycja: płaski z blankami, zdejmowany, żeby wstawić figurki do środka.
-4. Rzut: 125 × 125 mm czy 125 × 250 mm? Propozycja: 125 × 125 (jeden moduł muru).
-5. Drzwi i okna: otwierane czy tylko wycięte otwory? Propozycja: wycięte otwory + osobne drzwi z grawerem desek do przyklejenia.
+2. Dach: skoro domek jest zamknięty i bez wnętrza, zdejmowany dach traci sens. Propozycja: dach płaski z blankami, wklejony na stałe.
+3. Które z dwóch wariantów drzwi i okien robimy pierwsze? Propozycja: HDF z grawerem (jedna technologia z korpusem), druk 3D jako drugi wariant po pierwszym prototypie.
 
 ## Decyzje
 
-- 
+- 2026-12-17: **domek jest zamknięty w środku, sama bryła**, bez wchodzenia i bez wnętrza.
+- 2026-12-17: drzwi i okna to osobne elementy: albo HDF z grawerem, albo druk 3D (mieszanie technologii dopuszczone jako ciekawy wariant).
+- 2026-12-17: parter + piętro, ściany do okapu 180 mm jak mur.
+- 2026-12-17: rzut 125 × 125 mm.
+- Do czasu eksportu starych plików (pkt 1) nie zaczynam konstrukcji.
 
 ## Historia
 

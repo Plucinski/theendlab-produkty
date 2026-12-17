@@ -51,7 +51,8 @@ utworzono: 2026-12-17
 
 | Plik | Stan |
 | --- | --- |
-| produkcja/model.3mf | brak, generator miarek w fazie 2 |
+| produkcja/miarka-proba-luzu.3mf | paski próbne 3 moduły, luz 0,2 / 0,3 / 0,4 / 0,5 mm (do wydruku i oceny) |
+| produkcja/model.3mf | brak: czeka na zmierzony luz (generator `narzedzia/miarki.py` gotowy) |
 | wizualizacja/ | brak |
 | zdjecia/ | brak |
 | opis.md | brak |
@@ -62,14 +63,15 @@ Typ z `cennik.json`: brak dokładnego typu („miarka_zestaw” to 3–4 miarki)
 
 ## Czeka na Ciebie
 
-1. Zgina się tylko płasko po stole (na boki) czy też w górę i w dół? Propozycja: tylko na boki, płasko.
-2. Jak oznaczyć połączenia: nacięcie, wypukły ząbek czy kontrastowy kolor modułów? Propozycja: moduły na przemian w dwóch kolorach + mały ząbek na osi.
-3. Szerokość i grubość? Propozycja: 12 × 4 mm.
-4. Czy chcesz blokadę kąta (żeby miarka trzymała kształt)? Propozycja: lekki opór zawiasu zamiast blokady.
+1. Wydrukuj `produkcja/miarka-proba-luzu.3mf` (4 paski po 3 moduły, każdy z innym luzem) i napisz, który zawias chodzi lekko, a się nie rozjeżdża. Propozycja: zacznij od 0,3 mm. Kolory dowolne, pliki mają dwa obiekty (A i B): przypisz im dwa filamenty.
+2. Rozmiar stołu X2D i P2S: miarka ma 266 mm (254 + po 6 mm na końcach), więc na stole 256 × 256 mm musi leżeć po przekątnej (`--obrot 45`) albo ją dzielimy na dwie połówki po 5 cali. Podaj wymiary stołu. Propozycja: po przekątnej, jeśli się mieści.
 
 ## Decyzje
 
-- 
+- 2026-12-17: zgina się tylko na boki, płasko po stole.
+- 2026-12-17: połączenia oznaczone: moduły na przemian w dwóch kolorach + mały ząbek na osi.
+- 2026-12-17: szerokość 12 mm, grubość 4 mm.
+- 2026-12-17: bez blokady kąta, lekki opór zawiasu.
 
 ## Historia
 
