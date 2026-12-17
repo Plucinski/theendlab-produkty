@@ -1,0 +1,9 @@
+{
+  "cennik": "test-2026-12-16",
+  "waluta": "PLN",
+  "pozycje": [
+    {"lp": 1, "produkt": "zeton", "nazwa": "Żeton 25 mm, Rój much", "ksztalt": "round", "wymiary_mm": {"srednica": 25}, "material": "print3d", "kolor_bazy": "czarny", "kolor_reszty": "zielony", "tryb": "raised", "grafika": {"typ": "wzor", "id": "SM-07"}, "napis": {"tekst": "AFFLICTED", "czcionka": "Cinzel Black", "wysokosc_liter_mm": 4.5}, "uklad": "arc", "rozmiar_wzoru_mm": 10, "polozenie_wzoru_mm": {"x": 0, "y": 0}, "luk": {"odsuniecie_od_srodka_mm": "auto", "rozpietosc": "auto"}, "ilosc": 1},
+    {"lp": 2, "produkt": "zeton", "nazwa": "Żeton 25 mm, Kropla z czaszką", "ksztalt": "round", "wymiary_mm": {"srednica": 25}, "material": "print3d", "kolor_bazy": "czarny", "kolor_reszty": "zielony", "tryb": "raised", "grafika": {"typ": "wzor", "id": "SM-08"}, "napis": {"tekst": "AFFLICTED", "czcionka": "Cinzel Black", "wysokosc_liter_mm": 4.5}, "uklad": "arc", "rozmiar_wzoru_mm": 10, "polozenie_wzoru_mm": {"x": 0, "y": 0}, "luk": {"odsuniecie_od_srodka_mm": "auto", "rozpietosc": "auto"}, "ilosc": 1},
+    {"lp": 3, "produkt": "zeton", "nazwa": "Żeton 25 mm, Trujący grzyb", "ksztalt": "round", "wymiary_mm": {"srednica": 25}, "material": "print3d", "kolor_bazy": "czarny", "kolor_reszty": "zielony", "tryb": "raised", "grafika": {"typ": "wzor", "id": "SM-06"}, "napis": {"tekst": "AFFLICTED", "czcionka": "Cinzel Black", "wysokosc_liter_mm": 4.5}, "uklad": "arc", "rozmiar_wzoru_mm": 10, "polozenie_wzoru_mm": {"x": 0, "y": 0}, "luk": {"odsuniecie_od_srodka_mm": "auto", "rozpietosc": "auto"}, "ilosc": 1}
+  ]
+}

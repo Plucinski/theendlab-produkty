@@ -9,6 +9,10 @@ Pudełko: n kolumn okrągłych gniazd po `w-kolumnie` żetonów, wsuwana pokrywa
 Luz pasowania NIE ma wartości domyślnej: z kalibracja.json (druk3d.luz_pasowania_mm) albo --luz.
 Bez luzu skrypt robi same żetony (one luzu nie potrzebują).
 
+Żetony 1:1 z konfiguratora sklepu (silnik w zeton_konfigurator.py; wzory z motifs.json, czcionki z narzedzia/fonts):
+  narzedzia/.venv/Scripts/python narzedzia/zetony.py --z-konfiguratora plik.json -o katalog   (podgląd PNG + 3MF na pozycję)
+Poniższe opcje (--zestaw, --godlo, --pudelko) to starszy generator P-001.
+
 Przykłady (z folderu głównego repo):
   narzedzia/.venv/Scripts/python narzedzia/zetony.py --zestaw AFFLICTED:12,ENFEEBLED:4 -o tmp/zetony.3mf
   narzedzia/.venv/Scripts/python narzedzia/zetony.py --pudelko --luz 0.3 --kolumny 4 --w-kolumnie 4 -o tmp/pudelko.3mf
@@ -200,8 +204,16 @@ def main():
     ap.add_argument("--kolumny", type=int, default=4)
     ap.add_argument("--w-kolumnie", type=int, default=4)
     ap.add_argument("--luz", type=float, help="luz pasowania, mm (inaczej z kalibracja.json)")
-    ap.add_argument("-o", "--wyjscie", required=True)
+    ap.add_argument("--z-konfiguratora", metavar="PLIK.json", help="JSON z przycisku „Kopiuj” w konfiguratorze: każda pozycja to osobny 3MF + podgląd PNG (-o = katalog)")
+    ap.add_argument("--tylko-podglad", action="store_true", help="z --z-konfiguratora: tylko podglądy PNG, bez 3MF")
+    ap.add_argument("-o", "--wyjscie", help="plik 3MF (albo katalog dla --z-konfiguratora)")
     a = ap.parse_args()
+    if a.z_konfiguratora:
+        from zeton_konfigurator import uruchom
+        uruchom(a.z_konfiguratora, a.wyjscie or "tmp/konfigurator", a.tylko_podglad)
+        return
+    if not a.wyjscie:
+        ap.error("podaj -o (plik 3MF)")
 
     dozwolone = kolory_konfiguratora()
     if dozwolone is None:
