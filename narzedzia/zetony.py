@@ -1,7 +1,7 @@
 """Generator żetonów ø25 mm z napisem (druk 3D, dwa kolory) i pudełka z wsuwaną pokrywą, do 3MF.
 
 Żeton: tarcza (kolor A, domyślnie 2 mm) z wystającymi o 0,5 mm (kolor B): napisem po łuku
-u góry i obrzeżem. Środek zostaje wolny na godło (jeszcze niezdecydowane). Napis to zwykły tekst
+u góry i obrzeżem. Na środku opcjonalne godło: mucha albo mucha + robak (własne rysunki, `--godlo`). Napis to zwykły tekst
 (DejaVu Sans Bold), bez symboli frakcji. Kolory to identyfikatory z listy konfiguratora sklepu
 (pricing.v1.json → filamentColors); inne skrypt odrzuca.
 
@@ -24,7 +24,7 @@ from pathlib import Path
 from matplotlib.font_manager import FontProperties
 from matplotlib.textpath import TextPath
 from shapely import affinity
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from siatka3d import granice, kontrola, wyciagnij, zapisz_3mf
@@ -74,8 +74,66 @@ def napis_po_luku(tekst, r_bazowy, wys, odstep_rel=0.28, srodek_kat=90.0):
     return unary_union(czesci), kat_calk
 
 
-def zetony(zestaw, D, H, relief, odstep=3.0, w_rzedzie=4, szer_obrzeza=0.8, wys_liter=3.2, r_bazowy=8.0):
-    """H = grubość tarczy (np. 2 mm); napis i obrzeże wystają o `relief` (np. 0,5 mm) w kolorze B."""
+def _elipsa(cx, cy, rx, ry, kat=0.0):
+    e = affinity.scale(Point(0, 0).buffer(1.0, quad_segs=24), rx, ry)
+    return affinity.translate(affinity.rotate(e, kat, origin=(0, 0)), cx, cy)
+
+
+def mucha():
+    """Mucha z góry (własny rysunek, mm, środek w (0,0), głowa u góry). Kreski min. ok. 0,5 mm."""
+    odwlok = _elipsa(0, -2.6, 1.9, 2.8)
+    for y in (-1.8, -3.0, -4.2):                                   # prążki odwłoka
+        odwlok = odwlok.difference(box(-2.2, y - 0.2, 2.2, y + 0.2))
+    tulow = _elipsa(0, 0.7, 1.7, 1.5)
+    glowa = unary_union([Point(0, 2.9).buffer(1.2, quad_segs=16), _elipsa(-1.1, 3.2, 0.95, 1.05), _elipsa(1.1, 3.2, 0.95, 1.05)])
+    glowa = glowa.difference(unary_union([Point(-1.1, 3.3).buffer(0.3), Point(1.1, 3.3).buffer(0.3)]))  # „błysk” w oczach
+    ciało = unary_union([odwlok, tulow, glowa])
+    nogi = []
+    for sgn in (-1, 1):
+        for p0, p1, p2 in (((1.2, 1.7), (3.0, 3.2), (4.4, 2.6)),
+                           ((1.5, 0.7), (3.6, 0.9), (4.9, -0.4)),
+                           ((1.3, -0.3), (3.0, -1.8), (4.2, -3.4))):
+            nogi.append(LineString([(sgn * p0[0], p0[1]), (sgn * p1[0], p1[1]), (sgn * p2[0], p2[1])]).buffer(0.28, quad_segs=4))
+    nogi = unary_union(nogi)
+    skrzydla = []
+    for sgn in (-1, 1):
+        sk = _elipsa(sgn * 2.7, -1.6, 1.15, 3.4, kat=sgn * -18)
+        sk = sk.difference(ciało.buffer(0.4)).difference(nogi.buffer(0.35))
+        sk = sk.difference(LineString([(sgn * 2.2, 0.8), (sgn * 3.6, -4.2)]).buffer(0.17))  # żyłka
+        skrzydla.append(sk)
+    return unary_union([ciało, nogi] + skrzydla)
+
+
+def robak():
+    """Białawy robak (larwa), 6 segmentów po łagodnej fali, ok. 8 mm długości (głowa po prawej)."""
+    promienie = [1.0, 1.05, 1.05, 1.0, 0.9, 0.7]
+    czesci = [Point(-3.4 + i * 1.35, 0.5 * math.sin(i * 0.9)).buffer(r, quad_segs=12) for i, r in enumerate(promienie)]
+    return affinity.translate(unary_union(czesci), -0.3, 0)
+
+
+def godlo(nazwa):
+    if nazwa == "brak":
+        return Polygon()
+    if nazwa == "mucha":
+        return affinity.translate(mucha(), 0, 0.3)
+    if nazwa == "mucha+robak":
+        return unary_union([affinity.translate(mucha(), 0, 1.6), affinity.translate(robak(), 0, -8.0)])
+    sys.exit(f"Nieznane godło '{nazwa}' (brak, mucha, mucha+robak, wglebienie).")
+
+
+def zetony(zestaw, D, H, relief, nazwa_godla="brak", odstep=3.0, w_rzedzie=4, szer_obrzeza=0.8, wys_liter=3.2, r_bazowy=8.0,
+           wgl_srednica=14.0, wgl_glebokosc=0.6):
+    """H = grubość tarczy (np. 2 mm); napis i obrzeże wystają o `relief` (np. 0,5 mm) w kolorze B.
+
+    nazwa_godla == "wglebienie": środek tarczy dostaje puste okrągłe wgłębienie (średnica wgl_srednica,
+    głębokość wgl_glebokosc liczona od górnej powierzchni tarczy) pod własny plik Właściciela.
+    """
+    wglebienie = nazwa_godla == "wglebienie"
+    if wglebienie:
+        if wgl_srednica / 2 > r_bazowy - 0.8:
+            sys.exit(f"Wgłębienie ø{wgl_srednica} mm za duże: napis zaczyna się na r={r_bazowy} mm (zostaw min. 0,8 mm ścianki).")
+        if wgl_glebokosc >= H - 0.8:
+            sys.exit(f"Wgłębienie {wgl_glebokosc} mm za głębokie dla tarczy {H} mm (zostaw min. 0,8 mm dna).")
     baza, wystajace = [], []
     i = 0
     for tekst, ile in zestaw:
@@ -87,9 +145,14 @@ def zetony(zestaw, D, H, relief, odstep=3.0, w_rzedzie=4, szer_obrzeza=0.8, wys_
             cx = (i % w_rzedzie) * (D + odstep) + D / 2
             cy = (i // w_rzedzie) * (D + odstep) + D / 2
             obrzeze = Point(0, 0).buffer(D / 2, quad_segs=32).difference(Point(0, 0).buffer(D / 2 - szer_obrzeza, quad_segs=32))
-            relief_2d = unary_union([napis, obrzeze])
+            relief_2d = unary_union([napis, obrzeze, Polygon() if wglebienie else godlo(nazwa_godla)])
             relief_2d = affinity.translate(relief_2d, cx, cy)
-            baza += wyciagnij(Point(cx, cy).buffer(D / 2, quad_segs=32), 0, H)
+            tarcza = Point(cx, cy).buffer(D / 2, quad_segs=32)
+            if wglebienie:
+                dziura = Point(cx, cy).buffer(wgl_srednica / 2, quad_segs=48)
+                baza += wyciagnij(tarcza, 0, H - wgl_glebokosc) + wyciagnij(tarcza.difference(dziura), H - wgl_glebokosc, H)
+            else:
+                baza += wyciagnij(tarcza, 0, H)
             wystajace += wyciagnij(relief_2d, H, H + relief)
             i += 1
     return baza, wystajace, i
@@ -130,6 +193,9 @@ def main():
     ap.add_argument("--relief", type=float, default=0.5, help="o ile wystają napis i obrzeże, mm")
     ap.add_argument("--kolor-a", default="zielony", help="kolor tarczy (id z konfiguratora)")
     ap.add_argument("--kolor-b", default="zolty", help="kolor napisu i pokrywy (id z konfiguratora)")
+    ap.add_argument("--godlo", default="mucha", help="brak | mucha | mucha+robak (własne rysunki) | wglebienie (puste, pod plik Właściciela)")
+    ap.add_argument("--wgl-srednica", type=float, default=14.0, help="średnica wgłębienia, mm (tylko --godlo wglebienie)")
+    ap.add_argument("--wgl-glebokosc", type=float, default=0.6, help="głębokość wgłębienia od góry tarczy, mm")
     ap.add_argument("--pudelko", action="store_true", help="zamiast żetonów: pudełko z pokrywą")
     ap.add_argument("--kolumny", type=int, default=4)
     ap.add_argument("--w-kolumnie", type=int, default=4)
@@ -154,7 +220,8 @@ def main():
         print(f"pudełko {L:.1f} x {W:.1f} x {Z:.1f} mm, luz {luz:.2f} mm, gniazda {a.kolumny} x {a.w_kolumnie} żetonów")
     else:
         zestaw = [(t.split(":")[0], int(t.split(":")[1])) for t in a.zestaw.split(",")]
-        baza, napisy, n = zetony(zestaw, a.srednica, a.grubosc, a.relief)
+        baza, napisy, n = zetony(zestaw, a.srednica, a.grubosc, a.relief, a.godlo,
+                                    wgl_srednica=a.wgl_srednica, wgl_glebokosc=a.wgl_glebokosc)
         obiekty = {f"zetony_tarcza_{a.kolor_a}": baza, f"zetony_napis_obrzeze_{a.kolor_b}": napisy}
         print(f"żetonów: {n}")
 

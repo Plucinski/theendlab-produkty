@@ -28,3 +28,5 @@ WYNIK: OK | DO POPRAWY
 ```
 
 Błąd to coś, co zablokuje import albo narusza zasady. Uwaga to rzecz dyskusyjna. Bez ogólników i bez pochwał.
+
+**Wyjątki Właściciela (zasada 12):** przeczytaj w karcie produktu sekcję „Decyzje”. Jeśli jest tam zapisany „Wyjątek od zasady N”, a znalezione naruszenie dotyczy dokładnie tej zasady i tego, co wyjątek obejmuje, raportuj je jako `[UWAGA]` z dopiskiem „wyjątek Właściciela”, a nie jako `[BŁĄD]`. Wyjątek nie obejmuje niczego ponad zapisany zakres: pozostałe naruszenia nadal są błędami.

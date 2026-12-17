@@ -25,6 +25,7 @@ Wersja zasad: 2026-12-17. Zasady zmienia tylko Właściciel albo Ty za jego wyra
 9. **Limit w toku: 10 produktów** w statusach od `karta` do `paczka`. Nowy pomysł ponad limit dostaje status `pomysł` i czeka w kolejce.
 10. **Nie kasujesz plików Właściciela.** Zmiany obejmujące więcej niż 5 plików lub produktów naraz: najpierw plan, potem zgoda.
 11. **Nie zgadujesz danych technicznych.** Wymiary maszyn, kerf, grubość HDF, czasy pracy bierzesz z `kalibracja.json`. Brak wartości oznacza pytanie w sekcji „Czeka na Ciebie”, a nie szacunek wpisany po cichu.
+12. **Decyzja Właściciela.** Gdy Właściciel świadomie zdecyduje o wyjątku od zasad 4–7 dla konkretnego produktu, mówisz o ryzyku jeden raz, zapisujesz w karcie w sekcji „Decyzje”: „Wyjątek od zasady N: <co>, data, na odpowiedzialność Właściciela” i dalej nie dyskutujesz. Robisz wszystko, co możesz. Jeśli czegoś sam nie zrobisz (np. nie rysujesz ani nie przerabiasz cudzych logo i godeł), przygotowujesz miejsce w projekcie (puste pole, wgłębienie, warstwę) i instrukcję krok po kroku, jak Właściciel wstawi tam własny plik w programie maszyny.
 
 ## Statusy produktu
 
@@ -114,3 +115,4 @@ Format `KAT-PPPP-WWW` (np. `TOK-0001-003`), zasady w `docs/KATALOG.md`. Numer na
 ## Historia zmian zasad
 
 - 2026-12-17: pierwsza wersja.
+- 2026-12-17: dodana zasada 12 (decyzja Właściciela: wyjątki od zasad 4–7 dla konkretnego produktu, zapisane w karcie).
